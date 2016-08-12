@@ -4,7 +4,7 @@
 
   `$ sudo apt-get install autoconf libtool libcurl4-openssl-dev libbsd-dev libblocksruntime-dev libssl-dev`
 
-## Setup your Swift compiler
+## Download the Swift compiler
 
 2. Download and unpack the Nightly Image of ARM.
 
@@ -14,7 +14,7 @@
 
   After installing it (i.e. extracting the .tar.gz file), make sure you update your PATH environment variable so that it includes the extracted tools: export PATH=/<path to uncompress tar contents>/usr/bin:$PATH.
 
-## Compile Dispatch on ARM
+## Compile Dispatch that works on ARM
 
 1. Clone, build and install the libdispatch library.
 
