@@ -1,6 +1,6 @@
 1. Install the following system linux libraries:
 
-  `$ sudo apt-get install autoconf libtool libcurl4-openssl-dev libbsd-dev libblocksruntime-dev`
+  `$ sudo apt-get install autoconf libtool libcurl4-openssl-dev libbsd-dev libblocksruntime-dev libssl-dev`
 
 2. Download and unpack the Nightly Image of ARM.
 
@@ -23,6 +23,7 @@ If you would like to grab a different ARM image check out the Jenkins jobs: [Swi
   #define PAGE_SIZE 4096
   #endif
   ```
+
 5. Add the following to `<path to swift>/usr/lib/swift/clang/include/stdarg.h`:
   
   ```c
@@ -39,8 +40,35 @@ If you would like to grab a different ARM image check out the Jenkins jobs: [Swi
 
 6. Then move Dispatch.swiftmodule from  `<path to swift>/usr/lib/swift/linux/arm7vl` to `<path to swift>/usr/lib/swift/linux/arm7v`
 
-## Compile your application
+## Compile your application:
+
+Since the Swift package manager is currently broken on ARM, we need to build each of the libraries manually:
+
+First, create a build directory:
+
+`$ mkdir -p .build/debug`
+
+Fetch and build BlueSocket
+
+`$ git clone https://github.com/IBM-Swift/BlueSocket Packages/BlueSocket`
+
+`$ swiftc -emit-library -emit-module -module-name Socket Packages/BlueSocket/Sources/*.swift -o .build/debug`
+
+Fetch and build BlueSSLService:
+
+`$ git clone https://github.com/IBM-Swift/BlueSSLService`
+
+`$ swiftc -emit-library -emit-module -module-name SSLService BlueSSLService/Sources/*.swift -I .build/debug -o .build/debug`
+
+Fetch and build Aphid:
+
+`$ git clone https://github.com/IBM-Swift/Aphid`
+
+`$ swiftc -emit-library -emit-module -module-name Aphid Sources/*.swift -I ./Packages/ -Xcc -fblocks -o .build/debug`
+
+
+## Build your application with the Aphid, BlueSocket, and BlueSSLService
 
 ```
-swiftc -emit-executable Sources/Basic/*.swift -I ./Packages/Aphid -I ./Packages/Aphid/Packages -Xcc -fblocks -L ./Packages/Aphid -L ./Packages/Aphid/Packages -lAphid -lSocket -lSSLService
+$ swiftc -emit-executable Sources/Basic/*.swift -I ./Packages/Aphid -I ./Packages/Aphid/Packages -Xcc -fblocks -L ./Packages/Aphid -L ./Packages/Aphid/Packages -lAphid -lSocket -lSSLService
 ```
