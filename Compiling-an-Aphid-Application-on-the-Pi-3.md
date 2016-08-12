@@ -1,6 +1,8 @@
 ## Prerequisites 
 
-1. Install the following system linux libraries:
+1. An Ubuntu distribution for the Pi 3. We are using [Ubuntu Mate for Raspberry Pi 3](https://ubuntu-mate.org/blog/ubuntu-mate-for-raspberry-pi-3/)
+
+2. Install the following system libraries:
 
   `$ sudo apt-get install autoconf libtool libcurl4-openssl-dev libbsd-dev libblocksruntime-dev libssl-dev`
 
@@ -10,9 +12,11 @@
 
   `wget http://swift-arm.ddns.net/job/Swift-3.0-Pi3-ARM-Incremental/32/artifact/swift-3.0-2016-08-07-RPi23-ubuntu16.04.tar.gz`
 
-  If you would like to grab a different ARM image check out the Jenkins jobs: [Swift 3 ARM incremental](http://swift-arm.ddns.net/job/Swift-3.0-Pi3-ARM-Incremental/)
+  We have only tested this with the 08-07 nightly. Others way work with some small tweaks. If you would like to grab a different ARM image check out the Jenkins jobs: [Swift 3 ARM incremental](http://swift-arm.ddns.net/job/Swift-3.0-Pi3-ARM-Incremental/)
 
-  After installing it (i.e. extracting the .tar.gz file), make sure you update your PATH environment variable so that it includes the extracted tools: export PATH=/<path to uncompress tar contents>/usr/bin:$PATH.
+  After installing it (i.e. extracting the .tar.gz file), make sure you update your PATH environment variable so that it includes the extracted tools: 
+
+ `$ export PATH=/<path to uncompressed tar contents>/usr/bin:$PATH`
 
 ## Compile Dispatch that works on ARM
 
@@ -44,7 +48,9 @@
 
   `$ sh ./autogen.sh && ./configure --with-swift-toolchain=$SWIFT_HOME/usr --prefix=$SWIFT_HOME/usr && make && make install`
 
-6. Then move Dispatch.swiftmodule from  `<path to swift>/usr/lib/swift/linux/arm7vl` to `<path to swift>/usr/lib/swift/linux/arm7v`
+6. Then move Dispatch.swiftmodule from  `<path to swift>/usr/lib/swift/linux/arm7vl` to `<path to swift>/usr/lib/swift/linux/arm7v`:
+
+  `$ cp $SWIFT-HOME/usr/lib/swift/linux/arm7vl $SWIFT-HOME/usr/lib/swift/linux/arm7v`
 
 ## Compile your application:
 
