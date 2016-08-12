@@ -52,19 +52,22 @@ Fetch and build BlueSocket
 
 `$ git clone https://github.com/IBM-Swift/BlueSocket Packages/BlueSocket`
 
-`$ swiftc -emit-library -emit-module -module-name Socket Packages/BlueSocket/Sources/*.swift -o .build/debug`
+`$ swiftc -emit-library -emit-module -module-name Socket \
+   Packages/BlueSocket/Sources/*.swift -o .build/debug`
 
 Fetch and build BlueSSLService:
 
 `$ git clone https://github.com/IBM-Swift/BlueSSLService`
 
-`$ swiftc -emit-library -emit-module -module-name SSLService BlueSSLService/Sources/*.swift -I .build/debug -o .build/debug`
+`$ swiftc -emit-library -emit-module -module-name SSLService \
+   BlueSSLService/Sources/*.swift -I .build/debug -o .build/debug`
 
 Fetch and build Aphid:
 
 `$ git clone https://github.com/IBM-Swift/Aphid`
 
-`$ swiftc -emit-library -emit-module -module-name Aphid Sources/*.swift -I ./Packages/ -Xcc -fblocks -o .build/debug`
+`$ swiftc -emit-library -emit-module -module-name Aphid \
+   Sources/*.swift -I ./Packages/ -Xcc -fblocks -o .build/debug`
 
 
 ## Build your application with the Aphid, BlueSocket, and BlueSSLService
