@@ -70,5 +70,8 @@ Fetch and build Aphid:
 ## Build your application with the Aphid, BlueSocket, and BlueSSLService
 
 ```
-$ swiftc -emit-executable Sources/Basic/*.swift -I ./Packages/Aphid -I ./Packages/Aphid/Packages -Xcc -fblocks -L ./Packages/Aphid -L ./Packages/Aphid/Packages -lAphid -lSocket -lSSLService
+$ swiftc -emit-executable Sources/Basic/*.swift -I ./Packages/Aphid \ 
+  -I ./Packages/Aphid/Packages -Xcc -fblocks \
+  -L ./Packages/Aphid -L ./Packages/Aphid/Packages \
+  -lAphid -lSocket -lSSLService
 ```
