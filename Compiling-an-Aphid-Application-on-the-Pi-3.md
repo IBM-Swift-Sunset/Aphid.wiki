@@ -78,10 +78,10 @@ Fetch and build Aphid:
 
 `$ git clone https://github.com/IBM-Swift/Aphid`
 
- ```
- $ swiftc -emit-library -emit-module -module-name Aphid \
+```
+$ swiftc -emit-library -emit-module -module-name Aphid \
    Sources/*.swift -I ./Packages/ -Xcc -fblocks -o .build/debug`
- ```
+```
 
 ## Build your application with the Aphid, BlueSocket, and BlueSSLService
 
