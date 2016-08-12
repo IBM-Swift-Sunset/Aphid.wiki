@@ -1,0 +1,46 @@
+1. Install the following system linux libraries:
+
+  `$ sudo apt-get install autoconf libtool libcurl4-openssl-dev libbsd-dev libblocksruntime-dev`
+
+2. Download and unpack the Nightly Image of ARM.
+
+`wget http://swift-arm.ddns.net/job/Swift-3.0-Pi3-ARM-Incremental/32/artifact/swift-3.0-2016-08-07-RPi23-ubuntu16.04.tar.gz`
+
+If you would like to grab a different ARM image check out the Jenkins jobs: [Swift 3 ARM incremental](http://swift-arm.ddns.net/job/Swift-3.0-Pi3-ARM-Incremental/)
+
+  After installing it (i.e. extracting the .tar.gz file), make sure you update your PATH environment variable so that it includes the extracted tools: export PATH=/<path to uncompress tar contents>/usr/bin:$PATH.
+
+3. Clone, build and install the libdispatch library.
+
+  `$ export SWIFT_HOME=<path-to-swift-toolchain>`
+
+  `$ git clone https://github.com/apple/swift-corelibs-libdispatch.git`
+
+4. Add the following in libdispatch `src/shims/linux_stubs.h` :
+ 
+  ```c
+  #ifndef PAGE_SIZE
+  #define PAGE_SIZE 4096
+  #endif
+  ```
+5. Add the following to `<path to swift>/usr/lib/swift/clang/include/stdarg.h`:
+  
+  ```c
+  #ifndef _VA_LIST
+  #include <_G_config.h>  //Adding this line 
+  typedef __builtin_va_list va_list;
+  #define _VA_LIST
+  #endif
+  ```
+
+5. Build and install the libdispatch library. (Get back to root of swift-corelibs-libdispatch directory)
+
+  `$ sh ./autogen.sh && ./configure --with-swift-toolchain=$SWIFT_HOME/usr --prefix=$SWIFT_HOME/usr && make && make install`
+
+6. Then move Dispatch.swiftmodule from  `<path to swift>/usr/lib/swift/linux/arm7vl` to `<path to swift>/usr/lib/swift/linux/arm7v`
+
+## Compile your application
+
+```
+swiftc -emit-executable Sources/Basic/*.swift -I ./Packages/Aphid -I ./Packages/Aphid/Packages -Xcc -fblocks -L ./Packages/Aphid -L ./Packages/Aphid/Packages -lAphid -lSocket -lSSLService
+```
