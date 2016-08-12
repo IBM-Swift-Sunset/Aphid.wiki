@@ -1,16 +1,22 @@
+## Prerequisites 
+
 1. Install the following system linux libraries:
 
   `$ sudo apt-get install autoconf libtool libcurl4-openssl-dev libbsd-dev libblocksruntime-dev libssl-dev`
 
+## Setup your Swift compiler
+
 2. Download and unpack the Nightly Image of ARM.
 
-`wget http://swift-arm.ddns.net/job/Swift-3.0-Pi3-ARM-Incremental/32/artifact/swift-3.0-2016-08-07-RPi23-ubuntu16.04.tar.gz`
+  `wget http://swift-arm.ddns.net/job/Swift-3.0-Pi3-ARM-Incremental/32/artifact/swift-3.0-2016-08-07-RPi23-ubuntu16.04.tar.gz`
 
-If you would like to grab a different ARM image check out the Jenkins jobs: [Swift 3 ARM incremental](http://swift-arm.ddns.net/job/Swift-3.0-Pi3-ARM-Incremental/)
+  If you would like to grab a different ARM image check out the Jenkins jobs: [Swift 3 ARM incremental](http://swift-arm.ddns.net/job/Swift-3.0-Pi3-ARM-Incremental/)
 
   After installing it (i.e. extracting the .tar.gz file), make sure you update your PATH environment variable so that it includes the extracted tools: export PATH=/<path to uncompress tar contents>/usr/bin:$PATH.
 
-3. Clone, build and install the libdispatch library.
+## Compile Dispatch on ARM
+
+1. Clone, build and install the libdispatch library.
 
   `$ export SWIFT_HOME=<path-to-swift-toolchain>`
 
