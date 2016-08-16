@@ -24,7 +24,7 @@
 
   `$ export SWIFT_HOME=<path-to-swift-toolchain>`
 
-  `$ git clone https://github.com/apple/swift-corelibs-libdispatch.git`
+  `$ git clone --recursive https://github.com/apple/swift-corelibs-libdispatch.git`
 
 4. Add the following in libdispatch `src/shims/linux_stubs.h` :
  
