@@ -50,7 +50,7 @@
 
 6. Then move Dispatch.swiftmodule from  `<path to swift>/usr/lib/swift/linux/arm7vl` to `<path to swift>/usr/lib/swift/linux/arm7v`:
 
-  `$ cp $SWIFT-HOME/usr/lib/swift/linux/arm7vl $SWIFT-HOME/usr/lib/swift/linux/arm7v`
+  `$ cp $SWIFT_HOME/usr/lib/swift/linux/arm7vl/* $SWIFT_HOME/usr/lib/swift/linux/arm7v`
 
 ## Compile your application:
 
