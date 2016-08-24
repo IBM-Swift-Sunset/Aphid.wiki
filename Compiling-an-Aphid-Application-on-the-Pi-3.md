@@ -10,9 +10,9 @@
 
 2. Download and unpack the Nightly Image of ARM.
 
-  `wget http://swift-arm.ddns.net/job/Swift-3.0-Pi3-ARM-Incremental/32/artifact/swift-3.0-2016-08-07-RPi23-ubuntu16.04.tar.gz`
+  `wget https://swiftsnapshots.s3-ap-south-1.amazonaws.com/swift-3.0-2016-08-16-RPi23-ubuntu16.04.tar.gz`
 
-  We have only tested this with the 08-07 nightly. Others way work with some small tweaks. If you would like to grab a different ARM image check out the Jenkins jobs: [Swift 3 ARM incremental](http://swift-arm.ddns.net/job/Swift-3.0-Pi3-ARM-Incremental/)
+  We have only tested this with the 08-16 nightly. Others way work with some small tweaks. If you would like to grab a different ARM image check out the Jenkins jobs: [Swift 3 ARM incremental](http://swift-arm.ddns.net/job/Swift-3.0-Pi3-ARM-Incremental/)
 
   After installing it (i.e. extracting the .tar.gz file), make sure you update your PATH environment variable so that it includes the extracted tools: 
 
